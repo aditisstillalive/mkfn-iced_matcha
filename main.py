@@ -39,7 +39,7 @@ def recipe() -> str:
         "3. In a glass, stir sweetener into milk, add ice.",
         "4. Pour matcha slowly over a spoon onto the ice; "
         "sweet milk is denser, so matcha floats on top. Stir to drink.",
-        f"Tip: never boiling water; {WATER_C}-80°C keeps matcha sweet, not bitter.",
+        f"Tip: never use boiling water; {WATER_C}-80°C keeps matcha sweet, not bitter.",
     ]
     return "\n".join(lines) + "\n"
 
