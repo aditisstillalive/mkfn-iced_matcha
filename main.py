@@ -9,7 +9,8 @@ whisk/layer order > one accurate tip):
   5. sweetener in the matcha shot                       (breaks the layer)
   6. ratio-only card without steps                      (fails criterion 4)
   7. oat milk + vanilla                                 (extra ingredient)
-  8. temperature-only tip, 70 C                         (less accurate than 75-80 C range)
+  8. temperature + ratio tip together                   (brief asks for ONE tip)
+Pass 2: one temperature tip, sweetener named as such, layering says why it holds.
 """
 import os
 import sys
@@ -28,17 +29,17 @@ WATER_C = 75
 
 
 def recipe() -> str:
-    ratio = WATER // MATCHA
+    total = MATCHA + WATER + MILK + SYRUP + ICE
     lines = [
-        f"Iced Matcha Latte, 1 glass",
-        f"{MATCHA} g ceremonial matcha, {WATER} g water at {WATER_C}C, "
-        f"{MILK} g cold milk, {SYRUP} g simple syrup, {ICE} g ice",
-        f"1. Sift matcha into a bowl, add the {WATER_C}C water.",
-        "2. Whisk in a fast W zigzag for 20 s until frothy, no lumps.",
-        "3. Stir syrup into milk in a glass, fill with ice.",
-        "4. Pour matcha slowly over a spoon onto the ice so it floats as a green layer. "
-        "Stir before drinking.",
-        f"Tip: keep water {WATER_C}-80C and matcha:water 1:{ratio}; boiling water turns matcha bitter.",
+        f"Iced Matcha Latte (1 glass, {total} g)",
+        f"{MATCHA} g ceremonial matcha, {WATER} g water at {WATER_C}°C, {MILK} g cold milk, "
+        f"{SYRUP} g sweetener (simple syrup), {ICE} g ice",
+        "1. Sift matcha into a bowl, add the water.",
+        "2. Bamboo-whisk in fast W strokes, 20 s, until smooth and foamy.",
+        "3. In a glass, stir sweetener into milk, add ice.",
+        "4. Pour matcha slowly over a spoon onto the ice; "
+        "sweet milk is denser, so matcha floats on top. Stir to drink.",
+        f"Tip: never boiling water; {WATER_C}-80°C keeps matcha sweet, not bitter.",
     ]
     return "\n".join(lines) + "\n"
 
